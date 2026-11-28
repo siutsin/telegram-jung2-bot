@@ -33,6 +33,11 @@ including `.scratchpad/worktrees/`, make Buck2 use the wrong root. A new
 worktree has no `vendor/`. Symlink it from the main checkout before
 `make test`.
 
+## Commits
+
+- Write PR titles as conventional commits; squash copies the title to master and release-please versions from it.
+- Default to fix/chore (patch). Use feat for new behavior. Breaking titles use ! plus tag, e.g. `feat!: [BREAKING CHANGE] drop field`, only when users must migrate or change config.
+
 ## Layout
 
 - Keep domain packages free of AWS SDK clients, Telegram HTTP clients, HTTP
