@@ -1,5 +1,7 @@
 {
   "release-type": "go",
+  "include-component-in-tag": true,
+  "include-v-in-tag": false,
   "changelog-sections": [
     {
       "type": "feat",
@@ -55,7 +57,7 @@
   ],
   "packages": {
     ".": {
-      "tag-format": "jung2bot-${version}"
+      "component": "jung2bot"
     }
   }
 }
