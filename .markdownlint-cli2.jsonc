@@ -3,7 +3,8 @@
     "**/*.md",
     "!buck-out/**",
     "!.scratchpad/**",
-    "!vendor/**"
+    "!vendor/**",
+    "!CHANGELOG.md"
   ],
   "config": {
     "MD013": false,
