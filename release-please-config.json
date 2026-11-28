@@ -19,7 +19,8 @@
     },
     {
       "type": "chore",
-      "section": "Miscellaneous"
+      "section": "Miscellaneous",
+      "hidden": true
     },
     {
       "type": "docs",
