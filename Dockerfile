@@ -1,6 +1,6 @@
 # Build natively, cross-compile to the target. Avoids running the Go compiler
 # under QEMU for the arm64 half of a multi-arch build.
-FROM --platform=$BUILDPLATFORM golang:1.27@sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc AS build-env
+FROM --platform=$BUILDPLATFORM golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build-env
 ARG TARGETARCH
 WORKDIR /app
 COPY go.mod go.sum ./
