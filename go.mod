@@ -1,6 +1,6 @@
 module github.com/siutsin/telegram-jung2-bot
 
-go 1.27
+go 1.27.5
 
 require (
 	github.com/aws/aws-sdk-go-v2 v1.43.6
