@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.2](https://github.com/siutsin/telegram-jung2-bot/compare/jung2bot-6.3.1...jung2bot-6.3.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* bump Go to 1.27.5 to fix govulncheck failures ([#3214](https://github.com/siutsin/telegram-jung2-bot/issues/3214)) ([7b0933d](https://github.com/siutsin/telegram-jung2-bot/commit/7b0933d733cea0f787a618eec9ad17bddeed5804))
+
 ## [6.3.1](https://github.com/siutsin/telegram-jung2-bot/compare/jung2bot-6.3.0...jung2bot-6.3.1) (2026-11-30)
 
 
