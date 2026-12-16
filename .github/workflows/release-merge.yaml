@@ -3,7 +3,7 @@ name: Merge Release PR
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 9 * * 1'
+    - cron: '19 13 * * 3'
 
 concurrency:
   group: release-merge
