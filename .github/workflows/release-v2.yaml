@@ -5,6 +5,8 @@ on:
     - cron: '0 2 * * 1,2'
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   release:
     runs-on: ubuntu-latest

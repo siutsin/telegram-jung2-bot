@@ -17,8 +17,7 @@ permissions: {}
 jobs:
   check-author:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    permissions: {}
     outputs:
       should-review: ${{ steps.check.outputs.should-review }}
     steps:
@@ -46,7 +45,6 @@ jobs:
       contents: read
       id-token: write
       pull-requests: write
-      issues: write
     steps:
       - name: Check if Claude review can run
         id: check

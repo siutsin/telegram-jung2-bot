@@ -35,6 +35,11 @@
       semanticCommitType: 'ci',
     },
     {
+      // CI actions and tools run with write tokens. A human merges those.
+      matchManagers: ['github-actions', 'mise'],
+      automerge: false,
+    },
+    {
       // Image CVE fixes keep the 1 day wait. Routine updates wait 3 days.
       matchManagers: ['dockerfile', 'helm-values'],
       minimumReleaseAge: '1 day',
