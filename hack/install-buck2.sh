@@ -29,7 +29,10 @@ install_dir="${HOME}/.cargo/bin"
 mkdir -p "${install_dir}"
 
 archive="buck2-${cpu}-${platform}.zst"
-url="https://github.com/facebook/buck2/releases/download/latest/${archive}"
+# Pinned because the rolling `latest` tag changes without review. Renovate bumps it.
+# renovate: datasource=github-releases depName=facebook/buck2
+version="2026-12-15"
+url="https://github.com/facebook/buck2/releases/download/${version}/${archive}"
 tmp="${TMPDIR:-/tmp}/${archive}"
 
 echo "Downloading ${url}"
