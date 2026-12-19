@@ -18,7 +18,22 @@
       newLogLevel: 'info',
     },
   ],
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^hack/install-buck2\\.sh$/'],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+version="(?<currentValue>[^"]+)"',
+      ],
+    },
+  ],
   packageRules: [
+    {
+      description: 'buck2 publishes only pre-releases',
+      matchPackageNames: ['facebook/buck2'],
+      ignoreUnstable: false,
+      semanticCommitType: 'ci',
+    },
     {
       // Image CVE fixes keep the 1 day wait. Routine updates wait 3 days.
       matchManagers: ['dockerfile', 'helm-values'],
