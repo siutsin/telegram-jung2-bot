@@ -13,13 +13,7 @@ permissions: {}
 jobs:
   validate-pr-title:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-
+    permissions: {}
     steps:
-      - name: PR Conventional Commit Validation
-        uses: ytanikin/pr-conventional-commits@639145d78959c53c43112365837e3abd21ed67c1 # 1.5.2
-        with:
-          task_types: '["feat","fix","docs","test","ci","refactor","perf","chore","revert"]'
-          add_label: 'false'
+      - name: Conventional PR title
+        uses: siutsin/actions/conventional-pr-title@c9835afcb5408558075a38acfb0900dfa5f522d990681e7d384871f29801e036 # conventional-pr-title/v1.0.0

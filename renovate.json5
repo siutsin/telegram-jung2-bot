@@ -29,6 +29,11 @@
   ],
   packageRules: [
     {
+      // Each action has its own tags, such as setup-mise/v1.0.0.
+      matchPackageNames: ['siutsin/actions'],
+      versioning: 'regex:^(?<compatibility>.+)/v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
+    },
+    {
       description: 'buck2 publishes only pre-releases',
       matchPackageNames: ['facebook/buck2'],
       ignoreUnstable: false,
