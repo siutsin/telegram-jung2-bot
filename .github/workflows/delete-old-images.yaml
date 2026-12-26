@@ -15,14 +15,14 @@ jobs:
       queue: max
 
     permissions:
-      packages: read
+      packages: write
 
     steps:
-      - name: List old images
+      - name: Delete old images
         uses: siutsin/actions/delete-old-images@c5d33e1bcf14b2e6005f061e5990b9acd70e5d9561bbcb8f322767d38ab12815 # delete-old-images/v1.1.0
         with:
           packages: telegram-jung2-bot
-          delete: "false"
+          delete: "true"
           older_than_days: "90"
           # Keep all images of the last 90 days, and the newest 100 of the older ones.
           keep_tagged: "100"
