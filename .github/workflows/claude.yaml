@@ -15,29 +15,7 @@ concurrency:
 permissions: {}
 
 jobs:
-  check-author:
-    runs-on: ubuntu-latest
-    permissions: {}
-    outputs:
-      should-review: ${{ steps.check.outputs.should-review }}
-    steps:
-      - name: Check PR author
-        id: check
-        env:
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          REPO_OWNER: ${{ github.repository_owner }}
-        run: |
-          should_review=false
-          if [ "$PR_AUTHOR" = "$REPO_OWNER" ]; then
-            should_review=true
-          fi
-          echo "should-review=$should_review" >> "$GITHUB_OUTPUT"
-
-  claude:
-    needs: check-author
-    if: |
-      needs.check-author.outputs.should-review == 'true' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+  claude-status:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: automation
@@ -46,41 +24,11 @@ jobs:
       id-token: write
       pull-requests: write
     steps:
-      - name: Check if Claude review can run
-        id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_URL: ${{ github.event.pull_request.url }}
-        run: |
-          should_run=true
-          files=$(gh api "$PR_URL/files" --paginate --jq '.[].filename')
-          if echo "$files" | grep -qx '.github/workflows/claude.yaml'; then
-            should_run=false
-          fi
-          echo "should-run=$should_run" >> "$GITHUB_OUTPUT"
-
-      - name: Checkout repository
-        if: steps.check.outputs.should-run == 'true'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-
-      - name: Run Claude review
-        if: steps.check.outputs.should-run == 'true'
-        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+      - name: Claude review
+        uses: siutsin/actions/claude-review@c9835afcb5408558075a38acfb0900dfa5f522d990681e7d384871f29801e036 # claude-review/v1.0.0
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          track_progress: false
-          claude_args: |
-            --model claude-sonnet-5 --effort high --allowedTools "Bash(gh pr view:*),Bash(gh pr diff:*)"
-          prompt: |
-            Before reviewing, read AGENTS.md at the repository root and follow its conventions.
-
-            Review only. Do not push commits, edit PR metadata, change labels, write repository content, or run code from the PR.
-
-            Use only read-only GitHub CLI commands such as `gh pr view` and `gh pr diff`.
-            Review the PR changes with focus on:
+          instructions: |
             1. Idiomatic Go: context.Context for network/AWS/Telegram/shutdown-aware
                operations, errors wrapped with %w, log/slog for structured
                logging, narrow and stable package APIs.
@@ -101,25 +49,3 @@ jobs:
             5. Security vulnerabilities and bugs or edge cases generally.
 
             Skip auto-generated files (internal/mock/**, vendor/**, lock files).
-            Keep output short and concise. Use bullet points where possible.
-            Only comment on issues worth fixing. Skip praise and nitpicks.
-
-  claude-status:
-    if: always()
-    needs:
-      - check-author
-      - claude
-    runs-on: ubuntu-latest
-    permissions: {}
-    steps:
-      - name: Check Claude result
-        env:
-          CHECK_AUTHOR_RESULT: ${{ needs.check-author.result }}
-          CLAUDE_RESULT: ${{ needs.claude.result }}
-        run: |
-          if [ "$CHECK_AUTHOR_RESULT" = "failure" ] || [ "$CHECK_AUTHOR_RESULT" = "cancelled" ]; then
-            exit 1
-          fi
-          if [ "$CLAUDE_RESULT" = "failure" ] || [ "$CLAUDE_RESULT" = "cancelled" ]; then
-            exit 1
-          fi
