@@ -16,30 +16,25 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     outputs:
-      code: ${{ steps.filter.outputs.code }}
+      code: ${{ steps.filter.outputs.matched }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Filter changed paths
         id: filter
-        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        uses: siutsin/actions/changed-files@24ba9d77cc5945b3f521a4b7f70f393528cc489e2b6243e8bf9a25ff1719a91e # changed-files/v1.0.0
         with:
-          filters: |
-            code:
-              - '**/*.go'
-              - 'go.mod'
-              - 'go.sum'
-              - 'vendor/**'
-              - 'BUCK'
-              - '**/BUCK'
-              - 'toolchains/**'
-              - 'Makefile'
-              - 'hack/**'
-              - 'Dockerfile'
+          files: |
+            **/*.go
+            go.mod
+            go.sum
+            vendor/**
+            BUCK
+            **/BUCK
+            toolchains/**
+            Makefile
+            hack/**
+            Dockerfile
 
   lint:
     runs-on: ubuntu-latest
