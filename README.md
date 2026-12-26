@@ -98,6 +98,8 @@ whilst keeping it running until no one is using it.
 
 ## Commands
 
+If the image scan blocks a release, merge the dependency update as `fix:` to publish a new release.
+
 | Target               | What it does                                               |
 |----------------------|------------------------------------------------------------|
 | `make build`         | Build the service. Does not vendor.                        |
