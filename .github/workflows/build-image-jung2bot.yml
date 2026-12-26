@@ -28,7 +28,16 @@ jobs:
 
       - name: Build and scan both platforms
         id: build
-        uses: siutsin/actions/build-image@e38a25b0ffc1093a62309bc9bc84fa7a388b6911346466de1580827b6a2449a8 # build-image/v1.0.0
+        uses: siutsin/actions/build-image@3e28fe5bcc4dee7f8c1f885f2644113b968c03e21ccd9b69c86c2534572d6c5a # build-image/v1.1.0
+        with:
+          labels: |
+            org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
+            org.opencontainers.image.description=${{ github.event.repository.description }}
+            org.opencontainers.image.licenses=${{ github.event.repository.license.spdx_id }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.title=${{ github.event.repository.name }}
+            org.opencontainers.image.url=${{ github.event.repository.html_url }}
+            org.opencontainers.image.version=${{ github.ref_name }}
 
       - name: Upload the scanned archive
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
