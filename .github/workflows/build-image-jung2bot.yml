@@ -22,13 +22,13 @@ jobs:
           persist-credentials: false
 
       - name: Set up Trivy
-        uses: siutsin/actions/setup-mise@c9835afcb5408558075a38acfb0900dfa5f522d990681e7d384871f29801e036 # setup-mise/v1.0.0
+        uses: siutsin/actions/setup-mise@3e28fe5bcc4dee7f8c1f885f2644113b968c03e21ccd9b69c86c2534572d6c5a # setup-mise/v1.1.0
         with:
           install_args: aqua:aquasecurity/trivy
 
       - name: Build and scan both platforms
         id: build
-        uses: siutsin/actions/build-image@3e28fe5bcc4dee7f8c1f885f2644113b968c03e21ccd9b69c86c2534572d6c5a # build-image/v1.1.0
+        uses: siutsin/actions/build-image@41b532bd96ea47d4e422b9a37dc802d0b55970c06baafcbdfaf18d416f5adaf4 # build-image/v1.2.0
         with:
           labels: |
             org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
@@ -69,7 +69,7 @@ jobs:
         run: |
           echo "version=$(printf '%s' "$GITHUB_REF_NAME" | sed -E 's/[^a-zA-Z0-9._-]+/-/g')" >> "$GITHUB_OUTPUT"
 
-      - uses: siutsin/actions/publish-image@e38a25b0ffc1093a62309bc9bc84fa7a388b6911346466de1580827b6a2449a8 # publish-image/v1.0.0
+      - uses: siutsin/actions/publish-image@3e28fe5bcc4dee7f8c1f885f2644113b968c03e21ccd9b69c86c2534572d6c5a # publish-image/v1.2.0
         with:
           archive: ${{ runner.temp }}/release/image.tar
           version: ${{ steps.tag.outputs.version }}
