@@ -40,8 +40,12 @@ jobs:
     if: github.event_name == 'schedule' || inputs.merge
     runs-on: ubuntu-latest
     environment: deployment
+    concurrency:
+      group: release
+      queue: max
 
     steps:
+      # If a check fails, auto-merge stays on, so the release follows as soon as a later update passes.
       - name: Merge the release PR when its checks pass
         uses: siutsin/actions/merge-release-pr@0d9c6cc09c252d5fcbc00315afae6ee7b3948f39b6a00d3bcd222305325d9ae0 # merge-release-pr/v1.1.0
         with:
