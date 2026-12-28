@@ -1,9 +1,16 @@
 name: Release v2
 
 on:
+  push:
+    branches: [master]
   schedule:
-    - cron: '0 2 * * 1,2'
+    - cron: '0 9 * * 1'
   workflow_dispatch:
+    inputs:
+      merge:
+        description: Merge the release PR
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -11,6 +18,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     environment: deployment
+    concurrency:
+      group: release
+      queue: max
 
     permissions:
       contents: write
@@ -24,3 +34,16 @@ jobs:
         with:
           config-file: release-please-config.json
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+
+  merge:
+    needs: release
+    if: github.event_name == 'schedule' || inputs.merge
+    runs-on: ubuntu-latest
+    environment: deployment
+
+    steps:
+      - name: Merge the release PR when its checks pass
+        uses: siutsin/actions/merge-release-pr@0d9c6cc09c252d5fcbc00315afae6ee7b3948f39b6a00d3bcd222305325d9ae0 # merge-release-pr/v1.1.0
+        with:
+          auto_merge: true
+          github_token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
