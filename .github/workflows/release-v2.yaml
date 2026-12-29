@@ -28,12 +28,15 @@ jobs:
       pull-requests: write
 
     steps:
-      - name: Run release-please
+      - name: Release and update the release PR
         id: release
-        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        uses: siutsin/actions/release-pr@2c9043315770c9d83a5e02a00ec2512e73eaf285579ed4230b8dd5b4e6dc8951 # release-pr/v1.0.0
         with:
-          config-file: release-please-config.json
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          tag_prefix: jung2bot-
+          release_name: 'jung2bot: v{version}'
+          title: 'chore(master): release jung2bot {version}'
+          branch: release-please--branches--master--components--jung2bot
+          github_token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
 
   merge:
     needs: release
