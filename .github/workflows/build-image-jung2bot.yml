@@ -3,6 +3,7 @@ name: Create and publish a Docker image - jung2bot
 # Also matches prereleases such as jung2bot-6.0.0-rc.1. The tag name becomes
 # the image tag.
 on:
+  pull_request:
   push:
     tags:
       - 'jung2bot-*'
@@ -30,6 +31,7 @@ jobs:
         id: build
         uses: siutsin/actions/build-image@41b532bd96ea47d4e422b9a37dc802d0b55970c06baafcbdfaf18d416f5adaf4 # build-image/v1.2.0
         with:
+          report_severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           labels: |
             org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
             org.opencontainers.image.description=${{ github.event.repository.description }}
@@ -40,6 +42,7 @@ jobs:
             org.opencontainers.image.version=${{ github.ref_name }}
 
       - name: Upload the scanned archive
+        if: github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: image
@@ -48,6 +51,7 @@ jobs:
           retention-days: 1
 
   build-and-push-image-jung2bot:
+    if: github.event_name == 'push'
     needs: build
     runs-on: ubuntu-latest
     concurrency:
