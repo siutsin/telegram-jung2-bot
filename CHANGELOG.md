@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.3](https://github.com/siutsin/telegram-jung2-bot/compare/jung2bot-6.3.2...jung2bot-6.3.3) (2026-12-30)
+
+
+### Bug Fixes
+
+* clean image with debian13 base and pull request scans ([#3239](https://github.com/siutsin/telegram-jung2-bot/issues/3239)) ([f075f2d](https://github.com/siutsin/telegram-jung2-bot/commit/f075f2d47ab50729c7a243541664a02c99db5838))
+
 ## [6.3.2](https://github.com/siutsin/telegram-jung2-bot/compare/jung2bot-6.3.1...jung2bot-6.3.2) (2026-12-14)
 
 
