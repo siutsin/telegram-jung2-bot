@@ -1,0 +1,28 @@
+name: AI Review
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+permissions: {}
+
+jobs:
+  ai-review:
+    name: ai-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    concurrency:
+      group: ai-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - name: AI review
+        uses: siutsin/actions/ai-review@113614d50f2be71193adf7b233ff4a1b5df50ad9586bac9cfdcd9a917112766e # ai-review/v1.2.0
+        with:
+          providers: codex
