@@ -14,15 +14,18 @@ jobs:
   ai-review:
     name: ai-review
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    environment: automation
+    timeout-minutes: 65
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: write
     concurrency:
       group: ai-review-${{ github.event.pull_request.number }}
       cancel-in-progress: true
     steps:
       - name: AI review
-        uses: siutsin/actions/ai-review@113614d50f2be71193adf7b233ff4a1b5df50ad9586bac9cfdcd9a917112766e # ai-review/v1.2.0
+        uses: siutsin/actions/ai-review@5ed7e6e0b6f430b8116faadd535b7018ac24bc3e3b9550cba06e21a2b46c1e3f # ai-review/v1.4.1
         with:
           providers: codex
+          fallback_provider: muse
+          meta_api_key: ${{ secrets.META_API_KEY }}
